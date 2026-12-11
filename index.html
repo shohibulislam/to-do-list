@@ -20,62 +20,53 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
   <body
-    class="h-[100dvh] flex flex-col justify-center items-center bg-[#F5F4ED] text-[#192c28] p-4"
+    class="bg-[#F5F4ED] text-[#192c28] max-w-[70rem] w-full mx-auto py-[3rem] px-[1rem]"
   >
-    <section
-      class="bg-white w-full max-w-[550px] px-[1rem] py-[0.875rem] border border-[#d9dfd8] rounded-[1rem]"
-    >
-      <div class="mb-[0.625rem]">
-        <input
-          id="task-title"
-          type="text"
-          placeholder="Untitled List"
-          maxlength="20"
-          value="New List"
-          class="text-[1.5rem] font-bold my-[0.45rem] rounded-[0.25rem] w-full outline-none"
-        />
+    <section >
+      <h1 class="font-bold text-[1.875rem] mb-[0.875rem]">Tasks</h1>
+      <div class="w-full flex flex-wrap justify-between items-center gap-[0.875rem] mb-[0.875rem]">
         <div
-          class="flex items-center justify-between text-[#546763] text-[0.875rem]"
+          class="w-fit max-w-full flex flex-wrap items-center gap-[0.25rem] p-[0.25rem] border border-[#d9dfd8] rounded-[0.625rem] bg-[#fffefa]"
         >
-          <p>
-            <span id="completed-task">0</span> of
-            <span id="total-task">0</span> completed
-          </p>
-          <h1 id="date"></h1>
+          <button
+            type="button"
+            id="all-btn"
+            class="cursor-pointer text-[0.875rem] py-[0.5rem] px-[0.75rem] rounded-[0.5rem] text-[#1b5948] font-[600] transition-colors duration-200 focus:bg-[#e9f2eb] hover:bg-[#e9f2eb]"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            id="active-btn"
+            class="cursor-pointer text-[0.875rem] py-[0.5rem] px-[0.75rem] rounded-[0.5rem] text-[#1b5948] font-[600] transition-colors duration-200 focus:bg-[#e9f2eb] hover:bg-[#e9f2eb]"
+          >
+            Active
+          </button>
+          <button
+            type="button"
+            id="completed-btn"
+            class="cursor-pointer text-[0.875rem] py-[0.5rem] px-[0.75rem] rounded-[0.5rem] text-[#1b5948] font-[600] transition-colors duration-200 focus:bg-[#e9f2eb] hover:bg-[#e9f2eb]"
+          >
+            Completed
+          </button>
         </div>
-      </div>
-      <ul id="task-list">
-        <li
-          class="text-[#546763] text-[0.875rem] py-[0.625rem] border-t border-[#d9dfd8]"
-        >
-          No tasks yet.
-        </li>
-      </ul>
-
-      <!-- add task section -->
-      <div class="flex items-center gap-[0.5rem] pt-[0.625rem]">
-        <input
-          type="text"
-          placeholder="Add a task..."
-          id="task-input"
-          maxlength="30"
-          class="flex-1 py-[0.45rem] px-[0.75rem] w-full border border-[#d9dfd8] rounded-[0.5rem] focus:outline-[#1b5948]"
-        />
         <button
-          type="submit"
-          id="add-task-btn"
-          class="cursor-pointer py-[0.45rem] px-[0.75rem] border border-[#d9dfd8] rounded-[0.5rem] text-[#1b5948] font-[600] transition-colors duration-100 hover:bg-[#E9F2EB]"
+          type="button"
+          id="add-list-btn"
+          class="cursor-pointer text-[0.875rem] py-[0.45rem] px-[0.75rem] border border-transparent rounded-[0.5rem] bg-[#1b5948] text-white font-[600] transition-colors duration-100 hover:bg-[#134336]"
         >
-          Add task
+          + New list
         </button>
       </div>
     </section>
 
-    <!-- validation msg -->
-    <div
-      id="validation-msg"
-      class="text-center h-[25px] py-[0.75rem] text-[0.875rem] text-red-500 transition-opacity duration-200 ease-in-out"
-    ></div>
+    <section id="grid-container" class="grid md:grid-cols-2 gap-[1rem]">
+      <p
+        class="list-empty-state mx-auto md:mx-0 lg:mx-0 w-fit p-[3rem] text-center border border-[#d9dfd8] rounded-[0.625rem] bg-[#fffefa]"
+      >
+        No lists yet.
+      </p>
+    </section>
     <script src="script.js"></script>
   </body>
 </html>
