@@ -37,7 +37,7 @@ const addListFunction = () => {
   const div = document.createElement("div");
 
   div.className =
-    "flex flex-col bg-[#fffefa] w-full px-[1rem] py-[0.875rem] border border-[#d9dfd8] rounded-[1rem]";
+    "flex flex-col min-w-0 bg-[#fffefa] w-full px-[1rem] py-[0.875rem] border border-[#d9dfd8] rounded-[1rem]";
 
   div.innerHTML = `
     <div>
@@ -146,18 +146,20 @@ const addListFunction = () => {
       <div
         class="flex justify-between text-[1rem] py-[0.625rem] border-t border-[#d9dfd8]"
       >
-        <label class="flex items-center gap-[0.625rem]">
-          <input
-            type="checkbox"
-            class="checkbox flex items-center justify-center w-[1.125rem] h-[1.125rem] cursor-default accent-[#1b5948]"
-          />
+        <label class="flex items-start flex-1 min-w-0 gap-[0.625rem]">
+          <div class="checkbox flex shrink-0 items-center justify-center  p-2 ">
+            <input
+              type="checkbox"
+              class="w-[1.125rem] h-[1.125rem] cursor-default accent-[#1b5948]"
+            />
+          </div>
           
-          <span class="flex flex-wrap items-center gap-[0.625rem]">
-            <span class="task-text select-none"></span>
-            <span class="task-issued select-none text-[#546763] text-[0.875rem]"></span>
+          <span class="flex flex-wrap items-center gap-[0.625rem] flex-1 min-w-0">
+            <span class="task-text select-none min-w-0 max-w-full break-words"></span>
+            <span class="task-issued shrink-0 select-none text-[#546763] text-[0.875rem]"></span>
           </span>
         </label>
-        <button type="button" title="Delete task" class="cursor-pointer text-[0.825rem] p-2 rounded-[0.5rem] transition-colors duration-200 hover:text-[#872b2b] hover:bg-[#f7aae650]">
+        <button type="button" title="Delete task" class="cursor-pointer shrink-0 text-[0.825rem] p-2 rounded-[0.5rem] h-fit w-fit transition-colors duration-200 hover:text-[#872b2b] hover:bg-[#f7aae650]">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -244,3 +246,8 @@ if (addListBtn) {
     addListFunction();
   });
 }
+
+
+
+const yearEl = document.querySelector("#credit-year");
+yearEl.textContent = new Date().getFullYear();
